@@ -1,0 +1,14 @@
+.local/
+.gradle/
+.kotlin/
+**/build/
+out/
+.idea/
+local.properties
+*.jks
+*.keystore
+*.log
+*.db*
+*.hprof
+*.key
+*.secret

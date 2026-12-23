@@ -1,0 +1,34 @@
+plugins {
+    id 'org.jetbrains.kotlin.multiplatform'
+    id 'com.android.library'
+    id 'com.google.devtools.ksp'
+    id 'org.jetbrains.kotlin.plugin.serialization'
+}
+kotlin {
+    jvm('desktop') { compilerOptions { jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17) } }
+    androidTarget { compilerOptions { jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17) } }
+    sourceSets {
+        commonMain.dependencies {
+            api 'org.jetbrains.kotlinx:kotlinx-coroutines-core:1.10.2'
+            api 'org.jetbrains.kotlinx:kotlinx-serialization-json:1.8.1'
+            api 'androidx.room:room-runtime:2.7.2'
+            api 'androidx.sqlite:sqlite-bundled:2.5.2'
+            implementation 'io.ktor:ktor-client-core:3.1.3'
+        }
+        [desktopMain,androidMain].each { s ->
+            s.kotlin.srcDir 'src/jvmShared/kotlin'
+            s.dependencies { implementation 'io.ktor:ktor-client-okhttp:3.1.3' }
+        }
+        desktopTest.dependencies { implementation 'org.jetbrains.kotlin:kotlin-test-junit:2.1.21' }
+    }
+}
+android {
+    namespace 'cn.wattingtask.shared'
+    compileSdk 35
+    defaultConfig { minSdk 26 }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+}
+dependencies {
+    add('kspDesktop','androidx.room:room-compiler:2.7.2')
+    add('kspAndroid','androidx.room:room-compiler:2.7.2')
+}

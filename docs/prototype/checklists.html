@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' data:; connect-src 'none'; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'">
+<title>记事簿 · 清单集合</title>
+<link rel="stylesheet" href="checklists.css">
+</head>
+<body>
+<div id="wall"></div>
+<header id="desktopTime"><time></time><div></div></header>
+<div id="stage">
+  <div id="device">
+    <div id="statusbar"><time></time><i></i><span></span></div>
+    <main id="panel" class="paper" aria-label="记事簿"></main>
+    <div id="layer" hidden></div>
+    <div id="homebar"></div>
+  </div>
+  <button id="pet" data-act="pet" aria-label="打开或收起记事簿" title="打开或收起记事簿"><span></span><b hidden></b></button>
+  <aside id="notice" class="paper" aria-label="清单提醒" aria-live="polite" hidden></aside>
+</div>
+<div id="toast" role="status" hidden></div>
+<nav id="tools" aria-label="原型演示"></nav>
+<script src="checklists.js"></script>
+</body>
+</html>

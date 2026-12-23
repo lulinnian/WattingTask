@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>小黑猫动画室 · WattingTask</title>
+<style>
+*{box-sizing:border-box}
+:root{--bg:#f6eee2;--paper:#fffaf2;--ink:#50382c;--muted:#806955;--line:#e6d6c4;--accent:#985634;--soft:#f5e1ca;--contrast:white;--sky:#ffddaa;--top:#f9bda1;--far:#bfbe86;--hill:#90a879;--grass:#6e9065;--cloud:#fff5db;--sun:#fff4c8;--dot:#a3664213}
+.dark{color-scheme:dark;--bg:#1c1d26;--paper:#2b2c37;--ink:#fff3df;--muted:#cec3bb;--line:#494858;--accent:#ffca87;--soft:#514131;--contrast:#382415;--sky:#777798;--top:#222949;--far:#434b69;--hill:#354658;--grass:#253741;--cloud:#a49cb6;--sun:#fff2c5;--dot:#ffffff0a}
+body{margin:0;background:radial-gradient(var(--dot) 1px,transparent 1.4px) 0 0/15px 15px,var(--bg);color:var(--ink);font:14px/1.45 "Microsoft YaHei UI",sans-serif}
+button,input{font:inherit;color:inherit}button{cursor:pointer;border:1px solid var(--line);border-radius:14px;background:var(--paper);font-weight:600;transition:background .18s,transform .18s}button:hover{transform:translateY(-2px);background:var(--soft)}button:active{transform:scale(.97)}:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+main{width:min(100% - 36px,980px);margin:auto;padding:clamp(14px,4vh,46px) 0 20px}
+header,.row,.actions,.setting,.brand,.pill,.control,footer{display:flex;align-items:center;gap:12px}
+header,footer,.row{justify-content:space-between}header{margin-bottom:19px}.brand{font-size:20px;letter-spacing:-.6px}.brand span{border-left:1px solid var(--line);padding-left:15px;margin-left:3px;font-size:16px;letter-spacing:1px;font-weight:600}.logo{width:38px;height:38px;padding:6px;border-radius:13px;background:var(--accent);color:var(--contrast);transform:rotate(-8deg)}
+#theme{padding:9px 15px}.stage{position:relative;isolation:isolate;height:clamp(320px,46vh,490px);border-radius:30px;overflow:hidden;background:linear-gradient(var(--top),var(--sky) 65%);box-shadow:0 12px 28px #4d311414,inset 0 0 0 1px #ffffff57}
+.stage:after{content:"";position:absolute;inset:9px;border:2px dashed #fff9;border-radius:23px;pointer-events:none}
+.land{position:absolute;bottom:0;width:100%;height:100%;z-index:-2}.dark .clouds{opacity:.18}.stars,.mooncut{display:none}.dark .stars,.dark .mooncut{display:block}.dark .day{display:none}
+.row{position:absolute;left:25px;right:25px;top:23px;z-index:2}.pill,.sizes{background:color-mix(in srgb,var(--paper) 90%,transparent);border-radius:20px;padding:8px 14px;font-size:13px;font-weight:600}.pill{gap:8px}.pill:before{content:"";width:8px;height:8px;background:#83a473;border-radius:50%}.sizes{padding:4px;display:flex}.sizes button{padding:4px 12px;border:none;background:transparent;font-size:12px}.sizes button.on,#auto.on{background:var(--accent);color:var(--contrast)}
+#hero{position:absolute;bottom:11%;left:50%;transform:translateX(-50%);width:min(70%,34vh,355px);height:74%;display:flex;justify-content:center;align-items:end;filter:drop-shadow(0 8px 4px #40352130)}
+#hero:before{content:"";position:absolute;width:75%;height:7%;bottom:0;background:#29271845;filter:blur(3px);border-radius:50%;z-index:-1}
+#hero svg{width:100%;height:100%;overflow:visible}
+#hero.small{width:88px;height:88px}
+.actions{display:grid;grid-template-columns:repeat(7,1fr);margin:17px 0;gap:12px}.actions button{padding:8px 2px 12px;position:relative;border-radius:19px;box-shadow:0 3px 5px #42270906}
+.actions svg{width:78px;height:75px;display:block;margin:0 auto 4px}
+.actions .on{background:var(--soft);border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);color:var(--accent)}.actions .on:after{content:"✓";position:absolute;right:10px;top:10px;background:var(--accent);color:var(--contrast);width:18px;line-height:18px;border-radius:50%;font-size:12px}
+.control{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:15px;gap:18px;flex-wrap:wrap}
+#type{flex:1;min-width:190px;text-align:left;padding:13px 15px;border:1px dashed var(--muted);font-weight:400;background:var(--bg);color:var(--muted)}#type:focus{outline:2px solid var(--accent);border-color:transparent}
+#auto{padding:12px 16px;min-width:118px}.setting{font-size:13px;font-weight:600;gap:8px}input{accent-color:var(--accent);width:112px;cursor:pointer}output{color:var(--accent);width:42px;font-variant-numeric:tabular-nums}
+footer{color:var(--muted);font-size:12px;padding:14px 5px;flex-wrap:wrap}
+@media(max-width:760px){main{width:calc(100% - 24px)}.actions{grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:10px 0}.actions svg{height:56px;width:62px}.actions button{padding:5px 0 8px;font-size:13px}.row{left:18px;right:18px;top:17px}.stage{height:305px}.brand{font-size:16px;gap:6px}.brand span{font-size:13px;padding-left:8px;letter-spacing:0}.control{gap:10px;padding:10px}#type{flex-basis:100%}.setting{flex:1}.setting input{flex:1;min-width:45px;width:60px}.logo{width:30px;height:30px}#theme{font-size:12px;padding:8px}#auto{padding:10px;min-width:98px}.sizes button{padding:5px 8px}.actions .on:after{right:4px;top:5px}}
+
+.actions svg{max-width:100%}
+#happy{position:absolute;bottom:21px;right:22px;padding:7px 13px;border-radius:20px;font-size:13px}
+#happy span{color:#e37361;font-size:16px}
+@media(max-width:760px){.actions button{font-size:12px}.actions .on:after{width:14px;line-height:14px;font-size:10px}#happy{font-size:11px;right:15px;bottom:16px;padding:4px 7px}#happy span{font-size:12px}}
+</style>
+<main>
+<header><div class="brand"><svg class="logo" viewBox="0 0 32 32" fill="currentColor"><ellipse cx="5" cy="13" rx="3" ry="4.5"/><ellipse cx="12" cy="7" rx="3.3" ry="4.6"/><ellipse cx="21" cy="7" rx="3.3" ry="4.6"/><ellipse cx="28" cy="13" rx="3" ry="4.5"/><path d="M6 24Q5 21 11 16Q16 10 22 16Q30 24 25 27C22 30 19 26 16 27S6 31 6 24"/></svg><b>WattingTask</b><span>小黑猫动画室</span></div><button id="theme">☾　深色</button></header>
+<section class="stage">
+<svg class="land" viewBox="0 0 1000 430" preserveAspectRatio="none">
+<defs>
+<g id="cloud" fill="var(--cloud)"><path d="M0 30Q3 13 26 17C30 -7 69 -9 75 14Q95 8 102 23Q124 21 124 32H3Z"/></g>
+<g id="flower"><path d="M0 0Q-7 22 2 42M-1 30Q-21 27 -20 17Q-6 16 -1 30M0 23Q6 7 17 11Q14 22 0 23" fill="#577953" stroke="#577953" stroke-width="2"/><g fill="#fff5dc"><ellipse rx="6" ry="16"/><ellipse rx="6" ry="16" transform="rotate(60)"/><ellipse rx="6" ry="16" transform="rotate(-60)"/></g><circle r="5" fill="#edac46"/></g>
+<mask id="moon"><rect width="1000" height="430" fill="white"/><circle class="mooncut" cx="819" cy="83" r="51" fill="black"/></mask>
+</defs>
+<g class="stars" fill="#ffeec0" id="skyStars"></g>
+<circle class="day" cx="797" cy="103" r="71" fill="#fff4cc44"/><circle cx="797" cy="103" r="52" fill="var(--sun)" mask="url(#moon)"/>
+<g class="clouds" opacity=".75"><use href="#cloud" transform="translate(112 112) scale(1.3)"/><use href="#cloud" transform="translate(280 79) scale(.56)"/><use href="#cloud" transform="translate(712 134) scale(1.2)"/><use href="#cloud" transform="translate(906 177) scale(.7)"/></g>
+<path d="M0 209Q98 166 222 224T490 238T795 215T1000 192V430H0" fill="var(--far)"/>
+<path d="M0 233Q120 213 365 288T792 259Q904 206 1000 244V430H0" fill="var(--hill)"/>
+<path d="M0 292Q150 251 312 299T646 313T1000 280V430H0" fill="var(--grass)"/>
+<g id="meadow"></g>
+</svg>
+<div class="row"><span class="pill" id="status">日常待机</span><div class="sizes"><button id="big" class="on">放大</button><button id="small">88 px</button></div></div>
+<div id="hero" role="img" aria-label="小黑猫"></div>
+<button id="happy" title="让小猫开心地钓一次鱼"><span>♥</span> 心情愉悦</button></section>
+<nav class="actions" aria-label="选择动作"></nav>
+<div class="control"><button id="type">⌨　直接打字，看看猫爪跟不跟得上</button><label class="setting">速度 <input type="range" id="speed" min="0.5" max="2" value="1" step="0.25"><output>1×</output></label><button id="auto">▶　自动演示</button></div>
+<footer><span>仅在本页响应打字，不显示或保存输入内容。</span><span id="hint">选择动作可循环预览</span></footer>
+</main>
+<script>
+const $=s=>document.querySelector(s), hero=$('#hero'),nav=$('nav');
+const names=['日常待机','敲键盘','喝茶','睡觉','惊醒','摇铃提醒','开心钓鱼'];
+for(let i=1;i<43;i++)$('#skyStars').innerHTML+='<circle cx="'+(i*283%987)+'" cy="'+(i*127%192)+'" r="'+(1+i%3*.46)+'"/>';
+for(let i=0;i<90;i++) {
+ let x=i*137%991,y=325+i*43%98;
+ if(x>305&&x<690) continue;
+ $('#meadow').innerHTML+='<path d="M'+x+' '+y+'l-5 -8m5 8l6 -12" stroke="#fff0be44" stroke-width="3" stroke-linecap="round"/>';
+}
+for(const [x,y,s] of [[58,332,.72],[145,375,1.3],[192,368,.58],[269,331,.5],[87,410,.52],[740,395,.9],[828,339,.6],[874,362,1.25],[949,322,.5],[687,340,.38],[316,399,.5],[913,414,.76]])$('#meadow').innerHTML+='<use href="#flower" transform="translate('+x+' '+y+') scale('+s+')"/>';
+</script>
+<script>
+const art=`<svg viewBox="-9 -9 132 124" preserveAspectRatio="xMidYMax meet" fill="#201f25" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">
+<g data-k="catBody"><path data-k="tailEdge" fill="none" stroke="white" stroke-width="18"/>
+<path data-k="tail" fill="none" stroke="#201f25" stroke-width="10"/>
+<path data-k="body" stroke="white" stroke-width="9" paint-order="stroke"/>
+<g data-k="head">
+<g stroke="white" stroke-width="8" paint-order="stroke">
+<path data-k="earL" d="M17 42Q14 23 19 10Q21 5 26 9L51 28Z"/>
+<path data-k="earR" d="M85 42Q89 24 85 12Q84 6 79 9L54 28Z"/>
+<path d="M17 37Q24 18 52 18Q80 18 85 37Q94 50 86 62Q78 74 52 74Q24 74 17 62Q10 52 17 37Z"/>
+</g>
+<g data-k="innerL"><path d="M17 42Q14 23 19 10Q21 5 26 9L51 28Z"/><path fill="#ed9a96" d="M26 18L35 26 24 31Q23 24 26 18"/></g>
+<g data-k="innerR"><path d="M85 42Q89 24 85 12Q84 6 79 9L54 28Z"/><path fill="#ed9a96" d="M79 18L69 26 80 31Q81 23 79 18"/></g>
+<path d="M9 49l15 3M9 59l14-2M80 52l14-3M81 57l13 2" stroke="#201f25" stroke-width="2.8"/>
+<g fill="#ad6460"><ellipse cx="28" cy="58" rx="4" ry="1.9"/><ellipse cx="76" cy="58" rx="4" ry="1.9"/></g>
+<g data-k="eyes">
+<g fill="#ffdb81"><circle cx="39" cy="47" r="8"/><circle cx="65" cy="47" r="8"/></g>
+<g data-k="pupils"><ellipse cx="37" cy="46" rx="4.1" ry="6"/><ellipse cx="63" cy="46" rx="4.1" ry="6"/><g fill="white"><circle cx="39" cy="47" r="1.8"/><circle cx="65" cy="47" r="1.8"/></g></g>
+<path data-k="lids" d="M29 34H75V45H29Z"/></g>
+<path data-k="closed" d="M32 48q6 6 13 0M59 48q6 6 13 0" stroke="#ffdb81" stroke-width="2.4" fill="none"/>
+<path d="M49 54Q52 52 55 54L52 57Z" fill="#ffb2a7"/>
+<path data-k="mouth" stroke="#ffeed7" fill="none" stroke-width="2.2"/>
+<path data-k="collar" d="M32 71Q51 79 71 71L70 77Q52 84 33 77Z" fill="#e16e51"/><circle data-k="tag" cx="52" cy="80" r="5" fill="#ffce5d"/>
+</g>
+<g data-k="board" stroke="#633d34" stroke-width="1.3">
+<path d="M16 85H88L98 101Q100 108 94 108H10Q4 108 6 101Z" stroke="white" stroke-width="7" fill="#b77f65" paint-order="stroke"/>
+<path d="M16 83H88L98 101Q99 104 94 104H10Q5 104 6 101Z" fill="#edb68a"/>
+<g fill="#fff1d4" stroke-width=".7" data-k="keys"></g></g>
+<g data-k="cup"><path d="M64 72C83 65 82 88 65 86" fill="none" stroke="#fff4db" stroke-width="5"/>
+<path d="M35 69Q35 93 50 93H55Q69 93 69 69Z" fill="#fff3df" stroke="#b77758" stroke-width="1.3"/>
+<ellipse cx="52" cy="69" rx="17" ry="4" fill="#ab653e" stroke="#fff4db" stroke-width="2"/>
+<path d="M52 85Q42 79 47 77Q50 75 52 79Q57 74 59 78Q60 81 52 85" fill="#df8266"/>
+<path data-k="steam" d="M44 61q-4 -3 0 -7t0 -7M52 60q-4 -3 0 -7t0 -7M60 61q-4 -3 0 -7t0 -7" fill="none" stroke="#fffae9" stroke-width="1.6"/></g>
+<g data-k="bell" stroke="#81451d" stroke-width="1.6">
+<path d="M0 -18V-6" stroke="white" stroke-width="10"/><path d="M0 -18V-6" stroke="#ac5733" stroke-width="5"/>
+<circle cy="11" r="4" fill="#d87929"/>
+<path d="M-13 9Q-9 6 -9 0A9 9 0 0 1 9 0Q9 6 13 9Q14 12 0 12Q-14 12 -13 9Z" fill="#ffbf42" stroke="white" stroke-width="7" paint-order="stroke"/>
+<path d="M-9 0A9 9 0 0 1 9 0L12 8H-12Z" fill="#ffbe40"/><path d="M-5 0Q-5 -4 -2 -4" stroke="#fff3a0" stroke-width="3"/><path d="M-11 9H11" stroke="#df7826" stroke-width="3"/></g>
+</g>
+<g data-k="fishing">
+ <path d="M72 103q-8 -5 9 -8q-2 -6 21 -5q20 0 16 8q9 5 -4 8q-18 5 -42 -3Z" fill="#69bcc3" stroke="white" stroke-width="3"/>
+ <ellipse data-k="ripple" cx="101" cy="98" rx="13" ry="3" stroke="#e7ffff" stroke-width="1.5" fill="none"/>
+ <g fill="none"><path data-k="line" stroke="#fffbea" stroke-width="2.1"/><path data-k="rodBorder" stroke="white" stroke-width="6"/><path data-k="rod" stroke="#784229" stroke-width="3.4"/><path data-k="grip" stroke="#ca7942" stroke-width="5"/></g>
+ <g data-k="float"><path d="M0 -9V3" stroke="#643930" stroke-width="1.6"/><ellipse rx="3.4" ry="5" fill="#fff9da"/><path d="M-3.4 0A3.4 5 0 0 1 3.4 0Z" fill="#fa6245"/></g>
+ <g data-k="fish" stroke="white" stroke-width="2.8" paint-order="stroke">
+  <path d="M0 14Q-5 21 -7 19L-4 12L-8 7Z" fill="#f38743"/>
+  <path d="M0 0Q-11 5 -2 15Q9 12 6 5Q4 1 0 0" fill="#ffa345"/>
+  <path d="M-3 8Q-1 12 4 9" fill="none" stroke="#ffe7a9" stroke-width="2"/>
+  <circle cx="1" cy="4.5" r="1.35" stroke="none"/>
+ </g>
+ <path data-k="splash" d="M92 92l-4 -5M108 91l4 -6M102 89l1 -7" stroke="#f4ffff" stroke-width="2.5"/>
+ <path data-k="love" d="M0 4C-18 -7 -5 -14 0 -7C6 -15 17 -6 0 4" fill="#ff796b" stroke="white" stroke-width="2.5"/>
+</g>
+<g data-k="left"></g><g data-k="right"></g>
+<g data-k="zzz" fill="#fffdf4" stroke="#655265" stroke-width="2" paint-order="stroke" font-family="Arial" font-weight="bold"><text x="0" y="0" font-size="11">z</text><text x="9" y="-9" font-size="14">Z</text><text x="20" y="-23" font-size="17">Z</text></g>
+<path data-k="shock" d="M84 12l5 -11M91 17l12 -6M95 23l10 1" stroke="#fff8d7" stroke-width="4"/>
+<path data-k="ring" d="M107 48q6 5 5 12M112 43q8 5 8 15" stroke="#fff9d7" stroke-width="3" fill="none"/>
+</svg>`;
+const wave=x=>Math.sin(x*Math.PI*2), clamp=x=>Math.max(0,Math.min(1,x)),ease=x=>{x=clamp(x);return x*x*(3-2*x)};
+function puppet(el){
+ el.insertAdjacentHTML('afterbegin',art);
+ const parts=Object.fromEntries([...el.querySelectorAll('[data-k]')].map(e=>[e.dataset.k,e]));
+ const attr=(k,n,v)=>parts[k].setAttribute(n,v),move=(k,x,y,r=0,cx=0,cy=0)=>attr(k,'transform','translate('+x+' '+y+') rotate('+r+' '+cx+' '+cy+')');
+ for(let row=0;row<3;row++)for(let i=0;i<9;i++){
+  if(row===2&&i>2&&i<6)continue;
+  const x=16-row*2+i*(8.1+row*.55);
+  parts.keys.innerHTML+='<rect x="'+x+'" y="'+(85+row*6)+'" width="'+(row===2&&i===2?35:7)+'" height="4.5" rx="1.1"/>';
+ }
+ for(let k of ['left','right'])parts[k].innerHTML='<path d="M-7 -5Q-6 -11 1 -10Q8 -9 8 -2V3Q7 9 0 9Q-8 9 -8 3Z" stroke="#47434c" stroke-width="1.3"/><path d="M-3 5v3M2 5v3" stroke="#595058" stroke-width="1.2"/>';
+ let prev=-1;
+ return (n,t,beat=t*2.1)=>{
+  const typing=n===1,tea=n===2,sleep=n===3,wake=n===4,ring=n===5, fishing=n===6;
+  const phase=t%6, pull=ease((phase-3.05)/.64)*(1-ease((phase-5.25)/.75));
+  const nibble=wave(phase*4)*ease((phase-2.1)/.45)*(1-ease((phase-3)/.25));
+  const smiling=fishing&&pull>.62;
+  const rodX=111-17*pull, rodY=41-30*pull+2*nibble+wave(phase/3);
+  if(fishing){
+   const fx=101+wave(phase/3)*2+pull*(6+wave(phase*1.5)*3),fy=96-53*pull+nibble*3;
+   const shaft='M39 97 Q'+(85-15*pull)+' '+(23-23*pull+4*nibble)+' '+rodX+' '+rodY;
+   for(const k of ['rod','rodBorder'])attr(k,'d',shaft);
+   attr('grip','d','M39 97L'+(50-3*pull)+' 79');
+   attr('line','d','M'+rodX+' '+rodY+' Q'+(fx+5)+' '+(rodY+fy)/2+' '+fx+' '+fy);
+   move('float',fx,fy-13*pull,12*nibble);
+   move('fish',fx,fy,20*wave(phase*2.5));
+   attr('fish','opacity',ease((pull-.15)/.25)*ease((5.45-phase)/.35));
+   attr('splash','opacity',ease((phase-3.05)/.2)*ease((3.72-phase)/.4));
+   attr('ripple','opacity',.65+.32*wave(phase*2));
+   move('love',15+wave(phase)*2,23-9*pull+wave(phase*1.5)*2,-12);
+   attr('love','opacity',.55+.45*pull);
+  }
+  if(prev!==n){
+   attr('catBody','transform',fishing?'translate(-6 16) scale(.84)':'');
+   attr('closed','d',fishing?'M32 49q6 -8 13 0M59 49q6 -8 13 0':'M32 48q6 6 13 0M59 48q6 6 13 0');
+   for(let [k,v] of Object.entries({fishing,board:typing,cup:tea,bell:ring,zzz:sleep,shock:wake,ring,collar:!sleep,tag:!sleep}))parts[k].style.display=v?'':'none';
+   prev=n;
+  }
+  const breath=wave(t*.34),tap=wave(beat),shake=wave(t*2.3),sip=tea?ease((t%4-.5)/.8)*ease((3.5-t%4)/.9):0;
+  const jump=wake?ease((t-.02)/.17):0,low=sleep?1:wake?1-jump:0;
+  const lift=wake?Math.sin(jump*Math.PI)*15:0;
+  const dy=low*22+breath*(sleep?.85:1.1)-lift+(typing?Math.abs(tap)*1.6:0)-sip*2;
+  const tilt=fishing?5-12*pull:ring?-7+shake*2:tea?-4*sip:sleep?5:wake?0:wave(t*.23)*2;
+  const tail='M66 91Q104 98 101 '+(78+low*6)+'Q100 '+(62+low*14+breath*3)+' '+(92+wave(t*.45)*4)+' '+(69+low*12+breath*4);
+  for(let k of ['tailEdge','tail'])attr(k,'d',tail);
+  attr('body','d','M31 '+(60-lift)+'Q20 75 25 89Q31 101 55 99Q81 100 78 83Q77 68 68 '+(60-lift)+'Z');
+  move('head',0,dy,tilt,52,66);
+  const twitch= Math.pow(Math.max(0,wave(t*.52)),10)*10;
+  for(let k of ['earL','innerL'])move(k,0,0,-twitch-low*14,29,33);
+  for(let k of ['earR','innerR'])move(k,0,0,twitch*.4+low*14,76,33);
+  const blink=smiling||low>.45||(!wake&&t%3.8>3.62)||(sip>.88&&t%4<2.35);
+  parts.closed.style.display=blink?'':'none';parts.eyes.style.display=blink?'none':'';
+  move('pupils',fishing?5:typing?2+tap*1.1:tea?2:ring?4:2+wave(t*.29)*2,typing?3:1);
+  move('lids',0,wake?-12:ring?-7:typing?1:0);
+  attr('mouth','d',fishing?'M47 59q5 6 10 0':wake&&t<.8?'M50 61a2 2 0 1 0 4 0a2 2 0 1 0-4 0':sleep||sip>.5?'M49 60q3 2 6 0':'M49 60h6');
+  move('board',0,12*(1-ease(t/.13)));
+  move('cup',0,-sip*11,-sip*8,52,70);
+  move('steam',wave(t*.8)*2,-(t%1.6)*6);attr('steam','opacity',(1-sip)*(.5+.45*wave(t/1.6-.25)));
+  move('bell',94,73+shake*3,shake*25,0,-16);
+  attr('ring','opacity',.5+.5*shake);
+  move('zzz',81+breath*3,43-(t%3)*5);attr('zzz','opacity',.65+.35*breath);
+  attr('shock','opacity',jump*ease((1.3-t)/.4));
+  for(const side of [-1,1]){
+   let x=52+side*15,y=91,r=side*8;
+   if(typing){x+=side*3+wave(beat*.5)*2;y=83+side*tap*7;r=side*12+tap*5}
+   if(tea){x=52+side*17;y=82-sip*12+side*(-sip*2);r=side*26}
+   if(low){x+=side*3;y+=4*low;r=side*45*low}
+   if(fishing){x=side===1?52-3*pull:40;y=side===1?78-5*pull+nibble:90;r=side===1?33:24}
+   if(ring&&side===1){x=91;y=57+shake*3;r=shake*20}
+   if(wake){y-=lift*.8;x+=side*lift*.5}
+   move(side===1?'right':'left',x,y,r);
+  }
+ };
+}
+</script>
+<script>
+const paint=puppet(hero),speed=$('#speed'),auto=$('#auto'),pad=$('#type');
+let state=-1,elapsed=0,beat=0,rate=1,lastFrame=0,lastKey=-Infinity,hz=2,live=false,cycling=false,index=0;
+const order=[0,1,6,2,3,4,1,5],lengths=[4.3,4,4,4,1.35,3.4,6];
+let happy=false;
+$('#happy').onclick=()=>{cycle(false);happy=true;select(6);$('#hint').textContent='心情愉悦 · 钓一条小鱼再回来'};
+function select(n){
+ state=n;elapsed=beat=0;lastFrame=performance.now();
+ $('#status').textContent=names[n];hero.setAttribute('aria-label','小黑猫 · '+names[n]);
+ [...nav.children].forEach((b,i)=>{b.classList.toggle('on',n===i);b.setAttribute('aria-pressed',i===n)});
+ paint(n,0,0);
+}
+function cycle(on){
+ happy=false;cycling=on;live=false;lastKey=-Infinity;index=0;
+ auto.textContent=on?'Ⅱ　停止演示':'▶　自动演示';auto.classList.toggle('on',on);
+ $('#hint').textContent=on?'正在加速演示日常行为':'选择动作可循环预览';
+}
+names.forEach((name,n)=>{
+ let b=document.createElement('button');b.textContent=name;b.setAttribute('aria-label',name);nav.append(b);
+ puppet(b)(n,[0,.7,1.65,.9,.32,.6,4.1][n],.24);
+ b.onclick=()=>{cycle(false);select(n)};
+});
+auto.onclick=()=>{cycle(!cycling);select(0)};
+speed.oninput=()=>{rate=+speed.value;$('output').textContent=rate+'×'};
+$('#theme').onclick=()=>{$('#theme').textContent=document.documentElement.classList.toggle('dark')?'☀　浅色':'☾　深色'};
+for(const small of [true,false])$(small?'#small':'#big').onclick=()=>{
+ hero.classList.toggle('small',small);$('#small').classList.toggle('on',small);$('#big').classList.toggle('on',!small)
+};
+function type(){
+ const now=performance.now(),gap=now-lastKey;
+ if(cycling||happy)cycle(false);
+ hz=gap>950?1.8:Math.max(1.8,Math.min(4.8,500/Math.max(1,gap)));
+ lastKey=now;
+ if(!live||state!==1&&state!==4)select(state===3?4:1);
+ live=true;$('#hint').textContent='互动中 · 停笔 1 秒后恢复待机';
+}
+pad.onclick=type;
+window.addEventListener('keydown',e=>{
+ if(e.ctrlKey||e.metaKey||e.altKey||['Control','Shift','Alt','Meta','Tab','Escape','CapsLock'].includes(e.key))return;
+ if(e.target.matches('input')&&['ArrowRight','ArrowLeft','ArrowUp','ArrowDown','Home','End','PageUp','PageDown'].includes(e.key)||e.target.matches('button')&&['Enter',' '].includes(e.key))return;
+ type();
+});
+function frame(now){
+ requestAnimationFrame(frame);
+ if(document.hidden||now-lastFrame<(state===3?64:state===0?48:32))return;
+ let dt=Math.min(.1,(now-lastFrame)/1000);lastFrame=now;
+ elapsed+=dt*rate;beat+=dt*rate*(live?hz:2.1);
+ if(live){
+  const quiet=now-lastKey;
+  if(quiet>=1000){live=false;select(0);$('#hint').textContent='已停笔 · 继续打字即可唤醒互动'}
+  else if(state===4&&elapsed>=.32)select(1);
+ }else if(happy&&elapsed>=6){cycle(false);select(0)}else if(cycling&&elapsed>=lengths[state]){
+  index=(index+1)%order.length;select(order[index]);
+ }else if(state===4&&elapsed>=1.6)elapsed=0;
+ else if(!cycling&&Number.isFinite(lastKey)){
+  let quiet=now-lastKey;
+  if(quiet>=180000&&state!==3)select(3);
+  else if(quiet>=30000&&quiet<180000&&state===0&&Math.floor(quiet/1000)%30===0&&elapsed>8)select(2);
+  else if(state===2&&elapsed>=4)select(0);
+ }
+ paint(state,elapsed,beat);
+}
+select(0);requestAnimationFrame(frame);
+</script></html>
+

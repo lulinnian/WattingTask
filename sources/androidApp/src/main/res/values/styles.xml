@@ -1,0 +1,14 @@
+<resources>
+    <style name="Full" parent="android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">#F4E6D5</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:statusBarColor">#F4E6D5</item>
+        <item name="android:colorAccent">#915636</item>
+    </style>
+    <style name="Quick" parent="android:style/Theme.Material.Light.Dialog.NoActionBar">
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:backgroundDimAmount">0.25</item>
+        <item name="android:colorAccent">#915636</item>
+    </style>
+</resources>

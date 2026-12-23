@@ -1,0 +1,34 @@
+<?xml version="1.0"?>
+<job id="KeepUserFiles">
+<script language="JScript"><![CDATA[
+// A custom installation directory may already contain files. Let MSI remove
+// its own components and empty directories, never a whole directory tree.
+var fs = new ActiveXObject("Scripting.FileSystemObject");
+var path = fs.BuildPath(fs.GetParentFolderName(WScript.ScriptFullName), "bundle.wxf");
+var xml = new ActiveXObject("Msxml2.DOMDocument.6.0");
+xml.async = false;
+xml.preserveWhiteSpace = true;
+if (!xml.load(path)) throw new Error(xml.parseError.reason);
+var nodes = xml.selectNodes("//*[local-name()='RemoveFolderEx']");
+for (var i=nodes.length-1; i>=0; --i) {
+    var rule = nodes.item(i);
+    rule.parentNode.removeChild(rule);
+}
+// Only change display labels. Preserve launcher, component IDs and upgrade identity.
+var label = "记事簿";
+var links = xml.selectNodes("//*[local-name()='Shortcut' and @Name='WattingTask'] | //*[local-name()='Directory' and @Id='ProgramMenuFolder']/*[local-name()='Directory' and @Name='WattingTask']");
+for (var j=0; j<links.length; ++j) links.item(j).setAttribute("Name", label);
+xml.save(path);
+
+path = fs.BuildPath(fs.GetParentFolderName(path), "main.wxs");
+if (!xml.load(path)) throw new Error(xml.parseError.reason);
+var product = xml.selectSingleNode("//*[local-name()='Product']");
+product.setAttribute("Name", label);
+product.setAttribute("Codepage", "936");
+var pkg = product.selectSingleNode("*[local-name()='Package']");
+pkg.setAttribute("Description", label);
+pkg.setAttribute("SummaryCodepage", "936");
+xml.save(path);
+]]></script>
+</job>
+
